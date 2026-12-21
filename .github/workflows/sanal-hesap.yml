@@ -1,0 +1,24 @@
+name: Sanal hesap
+on:
+  schedule: [{cron: '4,19,34,49 * * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['bot/**', '.github/workflows/sanal-hesap.yml']}
+permissions: {contents: write}
+concurrency: {group: hesap, cancel-in-progress: false}
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hesabı ilerlet
+        run: |
+          set -e
+          mkdir veri && cd veri && git init -q -b veri
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code origin veri >/dev/null; then git fetch -q --depth 1 origin veri; git show FETCH_HEAD:hesap.json > hesap.json; fi
+          node ../bot/calis.js hesap.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hesap.json && git commit -q -m "Sanal hesap"
+          git push -q --force origin veri
