@@ -112,7 +112,7 @@ R("boot().then(sync,sync)","window.__h=()=>HS;window.__tab=tab;hesapAl();boot().
 R("$('copy').hidden=false;","")
 R("await gem('Yalnızca tamam yaz.',{});say2('Yapay zekâ bağlandı. Artık serbestçe konuşabilirsin.')","await gem('Yalnızca tamam yaz.',{});gdur=0;say2('Yapay zekâ bağlandı. Doğal sesler de bu anahtarla çalışır.')")
 s=s.replace('deviasyon','manipülasyon').replace('Deviasyon','Manipülasyon').replace('mum kapanınca yeşil yanar.','mum kapanınca Range sekmesine düşer.').replace('manipülasyon (turuncu)','manipülasyon')
-R("hesapAl();boot()","if(YB.coin&&MAJ.includes(YB.coin))S.coin=YB.coin;if(TFS.includes(YB.tf))setTf(YB.tf);if(VW.some(x=>x[0]===YB.view)&&YB.view!=='fr')tab(YB.view);yeniMi();hesapAl();boot()")
+R("hesapAl();boot()","if(YB.coin&&MAJ.includes(YB.coin))S.coin=YB.coin;if(TFS.includes(YB.tf))setTf(YB.tf);if(VG().some(x=>x[0]===YB.view)&&YB.view!=='fr')tab(YB.view);yeniMi();hesapAl();boot()")
 R(":a.st==='kazanim'?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'}, ${a.c.rt",":a.st==='kazanim'&&a.c.kac?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'} ama fiyat re-test vermeden EQ’ya gitti. Kurala göre bu range’de işlem yok, yalnızca izlemek için duruyor.`:a.st==='kazanim'?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'}, ${a.c.rt")
 R("a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki","a.st==='kazanim'&&a.c.kac?`${k} demand tamamlandı ama re-test vermeden EQ’ya gitti, işlem iptal.`:a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki")
 R("if(a.st==='kazanim')L.push([a.c.tp","if(a.st==='kazanim'&&!a.c.kac)L.push([a.c.tp")
