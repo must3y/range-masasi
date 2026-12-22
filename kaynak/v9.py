@@ -67,7 +67,7 @@ cut("const TEAM=","const per=","""const TEAM=[['Ada','Ekip lideri','Toplantıyı
 R("Çizdiğin ${d.y}","Çizdiğiniz ${d.y}");R("Yeşile körü körüne güvenmeyin.","Yeşil ışık tek başına yeterli değil.")
 R("'Ekranda sonuçlanan kazanım yok. Uzun testte demandı tamamlananların yaklaşık %35-40’ı hedefe varmıştı.'","'Ekranda sonuçlanan kazanım yok. Geçmiş testte range kuralı beş yılın dördünü hafif artıda kapattı, kesin kanıt değil.'")
 cut("uzun_test:'","'})","uzun_test:'Aynı sanal hesap geçmiş veride, 10 coin, komisyon dahil, her yıl 10.000 ile başladı: bütün dakikalıklar 2025 sonu 8.397, 2026 sonu 6.142. 15dk 8.616 ve 5.648. 30dk 8.923 ve 8.536. 1sa 10.509 ve 10.425, tek artıda kalan ama şans payı içinde. 4sa 8.780 ve 9.240. Yani kural henüz kazandırdığını kanıtlamadı.'")if False else None
-i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: patronun range kuralı 10.725, 10.740, 10.076, 9.120, 10.145. Seçici range 11.323, 9.671, 10.238, 10.511, 10.543. Fırsatlar 2 yani trend içinde geri çekilme 10.105, 10.651, 9.992, 12.422, 12.120. Trend 10.523, 12.370, 11.644, 10.476, 12.230. En büyük düşüş sırayla yüzde 27, 10, 27, 29. Hepsi şans payı içinde, kanıt değil."+s[j:]
+i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: 10.725, 10.740, 10.076, 9.120, 10.145. Kârda biten işlem oranı yüzde 31-38. En büyük düşüş yüzde 27. Şans payı içinde, kanıt değil."+s[j:]
 R("karne:(C=>","sanal_hesap:hozet(),ekrandaki_gecmis:(C=>")
 R("'Selam! Buradayım, seni dinliyorum.'","'Hoş geldiniz efendim, sizi dinliyoruz.'")
 R("'Yapay zekâ bağlı olmadığı için bunu anlayamıyorum, şu an yalnızca hazır cevaplarım var. Alttaki “Yapay zekâyı bağla” düğmesiyle ücretsiz bağlarsan normal sohbet ederiz.'","'Yapay zekâ bağlı olmadığı için buna cevap veremiyorum efendim. Aşağıdaki “Yapay zekâyı bağla” düğmesiyle bağlayabilirsiniz.'")
@@ -78,7 +78,7 @@ R("kazanım|kazanıl|sark","kazan|demand|dimen|re-?test|sark")
 R("/risk|stop|iptal|hedef|oran|ödül/.test(low)?3:","/bakiye|sanal|hesap|kasa|kâr|zarar/.test(low)?5:/risk|stop|iptal|hedef|oran|ödül/.test(low)?3:")
 R("ids:all?","hs:topic===5,ids:all?");R("name:[topic>=0?topic:k?2:0]","name:[topic===5?0:topic>=0?topic:k?2:0]")
 R("const kx=k;if(!k&&topic>=1&&topic<=3","const kx=k;if(topic===5)k=null;if(!k&&topic>=1&&topic<=3")
-R("report(i,p0.k,false,p0.tf);const t=TEAM[i]","(p0.hs&&HS?`Range hesabı ${f(hoz1('r'),0)}, seçici range ${HS.sec?f(hoz1('s'),0):'henüz başlamadı'}, Fırsatlar 2 ${HS.dn?f(hoz1('d'),0):'henüz başlamadı'}, trend hesabı ${HS.tr?f(hoz1('t'),0):'henüz başlamadı'} USDT.`:report(i,p0.k,false,p0.tf));const t=TEAM[i]")
+R("report(i,p0.k,false,p0.tf);const t=TEAM[i]","(p0.hs&&HS?`Sanal bakiye ${f(hoz1('r'),0)} USDT. ${HS.open.length} açık, ${HS.done.length} biten işlem var.`:report(i,p0.k,false,p0.tf));const t=TEAM[i]")
 R("${TEAM[b.dataset.i][0]}, ${S.coin} için ne diyorsun?","${TEAM[b.dataset.i][0]}, ${S.coin} ${TFN[S.tf]} için ne diyorsun?")
 R("Toplantı bitti.","Toplantı bitti.");R("tab('meetp');micOn()","tab('tp');micOn()")
 # ses: once Gemini, olmazsa cihaz
@@ -115,14 +115,16 @@ R("(a.c&&lit(a)?(p=>","(a.c&&lit(a)&&!a.c.kac?(p=>")
 # sesler: herkesin sesi sabit, motor kendiliginden degismez
 i=s.index("async function gses(text,i){");s=s[:i]+"""/* herkesin sesi sabittir: tür (doğal ya da cihaz) kendiliğinden değişmez, cihaz sesi kişi başına bir kez seçilip saklanır */
 let sus=new Set(),skip={},smd='';try{sus=new Set(JSON.parse(localStorage.getItem('range-masasi-sus'))||[]);skip=JSON.parse(localStorage.getItem('range-masasi-sesler'))||{};smd=localStorage.getItem('range-masasi-ses-turu')||''}catch(e){}
+let duz=.7,gkn=null;try{const v=+localStorage.getItem('range-masasi-duzey');if(v>=.05&&v<=1)duz=v}catch(e){}$('sv').value=Math.round(duz*100);const kis=()=>{if(!gkn){gkn=gctx.createGain();gkn.connect(gctx.destination)}gkn.gain.value=duz*duz;return gkn};$('sv').oninput=()=>{duz=+$('sv').value/100;if(gkn)gkn.gain.value=duz*duz;yaz2('range-masasi-duzey',duz)};
 const yaz2=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},dogal=()=>gk&&!inClaude&&smd!=='cihaz',KAD=[0,3],PIT=[1.05,1,1.18,.92,.82];
-function vkUI(){$('vk').hidden=inClaude||!gk;$('vk').textContent='Ses türü: '+(dogal()?'doğal':'cihaz')}
+function vkUI(){$('vk').hidden=inClaude||!gk;$('svl').hidden=inClaude;$('vk').textContent='Ses türü: '+(dogal()?'doğal':'cihaz')}
 const sesler=()=>new Promise(r=>{const al=()=>syn.getVoices().filter(v=>v.lang.toLowerCase().startsWith('tr'));let n=0;const b=()=>{const v=al();v.length||n++>15?r(v):setTimeout(b,100)};b()});
 async function cihaz(text,i){if(!syn)return false;const V=(await sesler()).sort((a,b)=>good(b)-good(a)||a.name.localeCompare(b.name));let v=V.find(v=>v.voiceURI===skip[i]);if(!v&&V.length&&i>=0){const kd=V.filter(v=>/emel|filiz|yelda|female|kad[ıi]n/i.test(v.name)),er=V.filter(v=>/ahmet|tolga|cem|\\bmale|erkek/i.test(v.name)),L=(KAD.includes(i)?kd:er);v=L.length?L[KAD.includes(i)?KAD.indexOf(i)%L.length:[1,2,4].indexOf(i)%L.length]:V[0];skip[i]=v.voiceURI;yaz2('range-masasi-sesler',JSON.stringify(skip))}
- return new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';if(v||V[0])u.voice=v||V[0];u.rate=1;u.pitch=PIT[i]??1;const g=setTimeout(()=>{syn.cancel();r(false)},4000+text.length*160);u.onend=()=>{clearTimeout(g);r(true)};u.onerror=()=>{clearTimeout(g);r(false)};syn.speak(u);window._u=u})}
+ return new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';if(v||V[0])u.voice=v||V[0];u.rate=1;u.pitch=PIT[i]??1;u.volume=duz;const g=setTimeout(()=>{syn.cancel();r(false)},4000+text.length*160);u.onend=()=>{clearTimeout(g);r(true)};u.onerror=()=>{clearTimeout(g);r(false)};syn.speak(u);window._u=u})}
 """+s[i:]
 R("for(const m of['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']){","for(const m of['gemini-3.8-flash-tts']){")
 R("speech_metadata:{style:t[6]+', İstanbul Türkçesiyle doğal konuşuyor'}","speech_metadata:{style:'Sakin, net ve profesyonel; İstanbul Türkçesi. Ses tonu ve hız her cümlede aynı.'}")
+R("o.connect(gctx.destination)","o.connect(kis())")
 i=s.index(" if(gk&&!inClaude&&i>=0&&Date.now()>gdur){");j=s.index("\n/* toplantı:",i)
 s=s[:i]+""" if(i>=0&&dogal()){if(Date.now()>gdur)for(let k=0;k<2;k++){try{return await gses(text,i)}catch(e){if(e?.status===429||k){gdur=Date.now()+(e?.status===429?6e5:6e4);gnot=e?.status===429?'Doğal sesin ücretsiz sınırı doldu, 10 dakika yazıyla cevap veriyorum. İstersen ses türünü “cihaz” yap.':'Doğal ses şu an alınamadı, bu cevabı yazıyla verdim.'}}}else gnot='Doğal ses molada, yazıyla cevap veriyorum. İstersen ses türünü “cihaz” yap.';return true}
  return cihaz(text,i)}"""+s[j:]
