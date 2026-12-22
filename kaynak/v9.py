@@ -60,6 +60,8 @@ R("$('live').textContent=`Taranıyor, ${n}/${S.coins.length*TFS.length}`;","$('l
 R("&&!c.ok)st='zayif';","&&!c.ok)st='zayif';if(st==='dev'&&!c.out)st='range';")
 R("return (S.A[tf]||(S.A[tf]={}))[k]={k,tf,","const cs=c&&st!=='range'?c.rs:r?.s,cm=c&&st!=='range'?c.i:b.length,cH=c&&st!=='range'?c.RH:r?.RH,cL=c&&st!=='range'?c.RL:r?.RL,pu=cs!=null?puan(b,cs,cm,cH,cL):null;return (S.A[tf]||(S.A[tf]={}))[k]={pu,k,tf,")
 R("...(a.c?.box&&lit(a)?","...(a.pu?{range_puani_yuzde:a.pu.t}:{}),...(a.c?.box&&lit(a)?")
+
+s=s.replace("Notification('Range masası'","Notification('Range Table'")
 R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(lit(x)&&!x.c.tz?25:0)")
 R("const l=lit(x),z=x.st==='kazanim'","const l=lit(x)&&x.c.tz,z=l&&x.st==='kazanim'")
 R("by=s=>all().filter(a=>a.st===s)","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))")
@@ -148,5 +150,27 @@ R("const l=lit(x)&&x.c.tz,","const l=lit(x)&&x.c.tz&&!x.c.kac,")
 R("by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz&&!a.c.kac))")
 e=open('engine17.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
 o=open('yeni.html').read()+"{\n"+s.replace("/*ENGINE*/",e+h)+"}</script></body></html>\n"
+
+def O(a,b):
+    global o
+    assert o.count(a)==1,(o.count(a),a[:90]); o=o.replace(a,b)
+O("{text,speech_metadata:{style:'Sakin, net ve profesyonel; İstanbul Türkçesi. Ses tonu ve hız her cümlede aynı.'}}","{text}")
+O("generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{voice:t[5]}}}","generationConfig:{responseModalities:['AUDIO'],temperature:.2,seed:7,speechConfig:{voiceConfig:{voice:sesAdi(i)}}}")
+O("$('vk').textContent='Ses türü: '+(dogal()?'doğal':'cihaz')","$('vk').textContent=ozB?'Sesler tanımlanıyor':'Ses türü: '+(!dogal()?'cihaz':smd==='hazir'||!ozel?'hazır':'tanımlı')")
+O("smd=dogal()?'cihaz':'dogal';yaz2('range-masasi-ses-turu',smd);","smd=smd==='cihaz'?'dogal':smd==='hazir'||!ozel?'cihaz':'hazir';yaz2('range-masasi-ses-turu',smd);if(!M.on)kullan=ozel;")
+O("$('mic').textContent={dinle:'Bitirdim',dusun:'Vazgeç',konus:'Sözünü kes',bos:'Konuş'}[p];","$('mic').textContent={dinle:'Bitirdim',yazi:'Vazgeç',dusun:'Vazgeç',konus:'Sözünü kes',bos:'Konuş'}[p];if(p==='yazi')say2('Sözünüz yazıya dökülüyor.');")
+O("const say2=(t,on)=>{$('ph').textContent=t;$('ph').classList.toggle('on',!!on)};","const say2=(t,on)=>{$('ph').textContent=t;$('ph').classList.toggle('on',!!on);setTimeout(mbCiz)};")
+O("const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||inClaude)return noMic();","if(kulVar()){if(rec){const r=rec;rec=null;r.onend=null;try{r.abort()}catch(e){}}return void kulAc()}const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||inClaude)return noMic();")
+O("setTimeout(done,1500)","setTimeout(done,2500)")
+O("$('mic').onclick=()=>{if(M.ph==='dinle')done();","$('mic').onclick=()=>{if(M.ph==='dinle'){if(kul&&!$('q').value.trim())kulBitir();else done()}")
+O("function endMeet(){M.on=false;quiet();micOff();","function endMeet(){M.on=false;quiet();micOff();kulKapa();kullan=ozel;")
+O("quiet();M.on=true;$('meet').textContent='Toplantıyı bitir';","quiet();kullan=ozel;M.on=true;$('meet').textContent='Toplantıyı bitir';")
+O("return $('key').focus();gk=v;","return $('key').focus();if(v!==gk)sesUnut();gk=v;")
+O("say2('Yapay zekâ bağlandı. Doğal sesler de bu anahtarla çalışır.')","say2('Yapay zekâ bağlandı. Ekibin sesleri tanımlanıyor.');sesKur()")
+O("manipülasyonda dışarıda en az bir mum kapanışı olması kurulumu güçlendirir, EQ seviyesinin çalışması artı puandır.","manipülasyonda en az bir mum kenarın dışında kapanmalı, yalnız iğne sayılmaz, EQ seviyesi çalışmalıdır. range_puani_yuzde range'in kurala ne kadar uyduğudur, kazanma ihtimali değildir. Demand sonrası re-test gelmeden fiyat EQ'ya giderse işlem yoktur.")
+O("Yalnızca onun SON sözüne cevap ver.","Yalnızca onun SON sözüne cevap ver. Söz sesten yazıya çevrildi; yanlış yazılmış bir terim ya da coin adı varsa bağlamdan doğrusunu anla, gerçekten anlaşılmıyorsa kısaca neyi sorduğunu sor.")
+O("if(t==='tp')sky($('sky2'),170);","if(t==='tp'){sky($('sky2'),170);if(!M.on)sesKur()}")
+O("}catch(e){if(e?.status===429||k){","}catch(e){if((e?.status===404||e?.status===400||e?.status===403)&&kullan&&smd!=='hazir'){sesUnut();continue}if(e?.status===429||k){")
+o=o.replace('Bağlantı koptu, yeniden deneniyor','Yeniden bağlanıyor')
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
