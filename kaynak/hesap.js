@@ -17,7 +17,7 @@ function hesapAdim(H,B,now,eng){const ev=[];
   if(!s)continue;const d=s.side,W=s.RH-s.RL,lim=s.eg+d*.03*W,en=d>0?Math.min(o,lim):Math.max(o,lim),r=Math.abs(en-s.stop),rr=Math.abs(s.tp-en)/r;
   const red=(en-s.stop)*d<=0?'stop':rr<HMINRR?'rr':H.open.some(p=>p.k===k)?'coin':H.open.length>=HMAX?'dolu':'';
   if(red){H.pas.push({k,tf,d,t,rr,why:red});H.pas=H.pas.slice(-30);continue}
-  const q=Math.min(H.bal*HRISK/r,H.bal*HKAL/en),p={k,tf,d,en,sl:s.stop,tp:s.tp,lo:s.box.lo,hi:s.box.hi,q,risk:q*r,rr,t,n:0,b:0,i:{RH:s.RH,RL:s.RL,ext:s.ext,liq:s.liq.length,out:s.out,eq:s.eqr.hold,t0:s.t,tg:s.tg,lo:s.box.lo,hi:s.box.hi}};H.open.push(p);
+  const q=Math.min(H.bal*HRISK/r,H.bal*HKAL/en),p={k,tf,d,en,sl:s.stop,tp:s.tp,lo:s.box.lo,hi:s.box.hi,q,risk:q*r,rr,t,n:0,b:0,i:{ts:all?.[s.rs]?.[0],RH:s.RH,RL:s.RL,ext:s.ext,liq:s.liq.length,out:s.out,eq:s.eqr.hold,t0:s.t,tg:s.tg,lo:s.box.lo,hi:s.box.hi}};H.open.push(p);
   if(d>0?l<=p.sl:h>=p.sl)hesapKapat(H,p,p.sl,t,'stop')}
  H.t=now;return H}
 if(typeof module!=='undefined')module.exports={hesapYeni,hesapAdim,HTF};

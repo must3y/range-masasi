@@ -172,5 +172,11 @@ O("Yalnızca onun SON sözüne cevap ver.","Yalnızca onun SON sözüne cevap ve
 O("if(t==='tp')sky($('sky2'),170);","if(t==='tp'){sky($('sky2'),170);if(!M.on)sesKur()}")
 O("}catch(e){if(e?.status===429||k){","}catch(e){if((e?.status===404||e?.status===400||e?.status===403)&&kullan&&smd!=='hazir'){sesUnut();continue}if(e?.status===429||k){")
 o=o.replace('Bağlantı koptu, yeniden deneniyor','Yeniden bağlanıyor')
+
+# seviye cizgileri range'in basladigi mumdan saga uzar
+O("x.globalAlpha=1})}})}]}};","x.globalAlpha=1;const sg=x.canvas.width/h;for(const q of cizgi){const y=cs.priceToCoordinate(q.p);if(y===null)continue;const X=Math.max(0,(ts.timeToCoordinate(q.a)??0)-w/2);if(X>=sg)continue;x.strokeStyle=q.c;x.lineWidth=Math.max(1,Math.round(h*1.2));x.setLineDash({1:[2*h,3*h],2:[6*h,5*h],3:[8*h,5*h]}[q.s]||[]);x.beginPath();const yy=Math.round(y*v)+.5;x.moveTo(X*h,yy);x.lineTo(sg*h,yy);x.stroke()}x.setLineDash([])})}})}]}};")
+O("cnt=0,boxes=[],","cnt=0,boxes=[],cizgi=[],")
+O("const nk=S.coin+S.tf+JSON.stringify(L);","{const rb=T(a.r?.s??a.c?.rs??0),sb=a.c&&a.st==='kazanim'?T(a.c.i):rb;cizgi=L.map(x=>({p:x[0],c:x[2],s:x[3],a:x[1]==='Hedef'||x[1]==='İptal'?sb:rb}));req()}const nk=S.coin+S.tf+JSON.stringify(L);")
+O("lineStyle:x[3],lineWidth:1,axisLabelVisible:true","lineStyle:x[3],lineWidth:1,lineVisible:false,axisLabelVisible:true")
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
