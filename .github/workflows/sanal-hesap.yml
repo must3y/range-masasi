@@ -16,9 +16,9 @@ jobs:
           set -e
           mkdir veri && cd veri && git init -q -b veri
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git ls-remote --exit-code origin veri >/dev/null; then git fetch -q --depth 1 origin veri; git show FETCH_HEAD:hesap.json > hesap.json; fi
+          if git ls-remote --exit-code origin veri >/dev/null; then git fetch -q --depth 1 origin veri; git show FETCH_HEAD:hesap.json > hesap.json; git show FETCH_HEAD:mum.json > mum.json 2>/dev/null || rm -f mum.json; fi
           node ../bot/calis.js hesap.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hesap.json && git commit -q -m "Sanal hesap"
+          git add -A && git commit -q -m "Sanal hesap"
           git push -q --force origin veri
