@@ -4,7 +4,7 @@ function hesapYeni(t){return{v:1,since:t,bal:HBAS,open:[],done:[],pas:[],cur:{},
 function hesapKapat(H,p,px,t,why){const d=p.d,g=p.q*(px-p.en)*d-HUCRET*p.q*(p.en+px);H.bal+=g;H.open=H.open.filter(x=>x!==p);H.done.push({k:p.k,tf:p.tf,d,en:p.en,ex:px,sl:p.sl,tp:p.tp,t:p.t,te:t,g,R:g/p.risk,why});H.done=H.done.slice(-500);H.eq.push([t,H.bal]);H.eq=H.eq.slice(-800)}
 function hesapAdim(H,B,now,eng,sec){const ev=[];
  for(const tf of HTF){const ms=tf*6e4;for(const k of Object.keys(B[tf]||{})){const all=B[tf][k].filter(x=>x[0]+ms<=now);if(all.length<60)continue;const id=k+'|'+tf,cur=H.cur[id]??H.since-ms,yeni=all.filter(x=>x[0]>cur);if(!yeni.length)continue;
-  const E=new Map();for(const s of eng(all,false,tf).S)if(s.ok&&s.rt!=null&&all[s.rt][0]>cur&&(!sec||hesapSecici(s,tf,B[240]?.[k],all[s.rt][0])))E.set(all[s.rt][0],s);for(const x of yeni)ev.push([x[0]+ms,k,tf,x,E.get(x[0])]);H.cur[id]=yeni.at(-1)[0]}}
+  const E=new Map();for(const s of eng(all,false,tf).S)if(s.ok&&s.tz&&s.rt!=null&&all[s.rt][0]>cur&&(!sec||hesapSecici(s,tf,B[240]?.[k],all[s.rt][0])))E.set(all[s.rt][0],s);for(const x of yeni)ev.push([x[0]+ms,k,tf,x,E.get(x[0])]);H.cur[id]=yeni.at(-1)[0]}}
  ev.sort((a,b)=>a[0]-b[0]||a[2]-b[2]);
  for(const[t,k,tf,x,s]of ev){const[,o,h,l,c]=x;
   for(const p of H.open.filter(p=>p.k===k&&p.tf===tf)){const d=p.d;p.n++;

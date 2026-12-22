@@ -45,18 +45,29 @@ async function boot(){mk();if(!inClaude)setTimeout(yedek,6000);for(;;){try{await
 async function tara(){if(inClaude)throw 0;if(!S.mode)$('live').textContent='OKX’e bağlanıyor';""")
 R("hesapYerel();timer()}catch(e){if(inClaude){await snap()}else $('live').textContent='OKX verisine ulaşılamadı. İnternetini kontrol edip sayfayı yenile.'}}","hesapYerel();timer()}")
 R("S.t=Date.now();$('live').textContent=`Taranıyor, ${n}/","S.t=Date.now();S.n=n;$('live').textContent=`Taranıyor, ${n}/")
-R("d.onPartial(({text})=>heard(text,false));d.onFinal(({text})=>heard(text,true));d.onState(({state})=>{","$('ism').hidden=false;isUI();d.onPartial(({text})=>idik?idik(text,false):heard(text,false));d.onFinal(({text})=>idik?idik(text,true):heard(text,true));d.onState(({state})=>{if(state==='idle'&&idik&&!isY){idik=null;isUI();$('isd').textContent='Durdu. Düzeltip gönderebilirsin.'}")
 R("S.t=s.t;for(const t of TFS)","S.t=s.t;if(s.H){HS=s.H;hsrc='bulut'}for(const t of TFS)")
 R("`Örnek veri: Binance spot, ${tm(s.t)}. Canlı veriyi Toplantı sekmesine yapıştır.`","`OKX, ${tm(s.t)} verisi. Canlısı sitede`")
 R("$('paste').hidden=false","0")
 R("const open=(k,tf)=>{S.coin=k;if(tf)setTf(tf);","const open=(k,tf)=>{S.coin=k;if(tf)setTf(tf);yer();")
+# sinir cizgisi ve temiz range
+R("function change(k,o,a){if(a.tf<15)return;","function change(k,o,a){if(a.tf<15||a.c&&!a.c.tz)return;")
+R("const w=(a.H-a.L)/2;L.push([a.H+w,'Sınır',K.l,3],[a.L-w,'Sınır',K.l,3])}","const w=(a.H-a.L)/2,d=a.st==='dev'||a.st==='ic'?a.c.side:0;LIM=d?(d>0?a.L-w:a.H+w):null;if(a.st!=='kazanim'){if(d<=0)L.push([a.H+w,'Manipülasyon sınırı',K.dn,2]);if(d>=0)L.push([a.L-w,'Manipülasyon sınırı',K.dn,2])}}else LIM=null;")
+R("let BX=null,","let LIM=null,BX=null,")
+R("cs=ch.addCandlestickSeries();","cs=ch.addCandlestickSeries({autoscaleInfoProvider:o=>{const x=o();if(x&&x.priceRange&&LIM!=null){x.priceRange.minValue=Math.min(x.priceRange.minValue,LIM);x.priceRange.maxValue=Math.max(x.priceRange.maxValue,LIM)}return x}});")
+R("['Genişlik',P((a.H-a.L)/a.L)],","['Genişlik',P((a.H-a.L)/a.L)],['Kalite',(a.c?a.c.tz:a.r?.tz)?'Temiz range':'Kaba range'],")
+R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(lit(x)&&!x.c.tz?25:0)")
+R("const l=lit(x),z=x.st==='kazanim'","const l=lit(x)&&x.c.tz,z=l&&x.st==='kazanim'")
+R("by=s=>all().filter(a=>a.st===s)","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))")
+R("s.ok&&s.g!=null&&(s.st==='hedef'","s.ok&&s.tz&&s.g!=null&&(s.st==='hedef'")
+R("new ResizeObserver(place).observe($('chart'))}","new ResizeObserver(place).observe($('chart'));ch.timeScale().subscribeSizeChange(place)}")
+R("function sync(){","function sync(){if(ch)place();")
 # ekip
 cut("const TEAM=","const per=","""const TEAM=[['Ada','Ekip lideri','Toplantıyı yönetir, sanal hesabı ve kararı özetler.','rounded',1,'Sulafat','sıcak, kendinden emin ve profesyonel bir kadın yönetici'],['Deniz','Range uzmanı','Range tepesini, dibini, temasları ve alınmamış likiditeyi belirler.','airy',1.06,'Charon','sakin ve net konuşan bir erkek analist'],['Mert','Manipülasyon ve demand','Kenar dışına sarkmayı, demand kazanımını ve re-testi izler.','buttery',1.1,'Puck','canlı ama ölçülü konuşan genç bir erkek analist'],['Selin','Risk','Hedef, stop ve RR hesaplar, kötü kurulumu reddeder.','glassy',.95,'Kore','kararlı ve ciddi bir kadın risk yöneticisi'],['Kerem','Denetçi','Sonuçları ölçer, ekibin iddialarına itiraz eder.','buttery',.9,'Algieba','olgun, tok sesli ve ağırbaşlı bir erkek denetçi']];
 """)
 R("Çizdiğin ${d.y}","Çizdiğiniz ${d.y}");R("Yeşile körü körüne güvenmeyin.","Yeşil ışık tek başına yeterli değil.")
 R("'Ekranda sonuçlanan kazanım yok. Uzun testte demandı tamamlananların yaklaşık %35-40’ı hedefe varmıştı.'","'Ekranda sonuçlanan kazanım yok. Geçmiş testte yalın kural son iki yılda zarar etti, seçici hâli daha iyiydi.'")
 cut("uzun_test:'","'})","uzun_test:'Aynı sanal hesap geçmiş veride, 10 coin, komisyon dahil, her yıl 10.000 ile başladı: bütün dakikalıklar 2025 sonu 8.397, 2026 sonu 6.142. 15dk 8.616 ve 5.648. 30dk 8.923 ve 8.536. 1sa 10.509 ve 10.425, tek artıda kalan ama şans payı içinde. 4sa 8.780 ve 9.240. Yani kural henüz kazandırdığını kanıtlamadı.'")if False else None
-i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: patronun yalın range kuralı 9.951, 9.553, 11.936, 8.397, 6.191. Seçici range 12.123, 10.091, 10.647, 11.053, 9.596. Trend 10.523, 12.370, 11.644, 10.476, 12.230. En büyük düşüş sırayla yüzde 50, 13, 29. Hepsi şans payı içinde, kanıt değil."+s[j:]
+i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: temiz range 10.569, 10.657, 10.540, 7.631, 9.082. Seçici range 11.392, 9.683, 10.856, 9.904, 11.161. Trend 10.523, 12.370, 11.644, 10.476, 12.230. En büyük düşüş sırayla yüzde 36, 13, 29. Hepsi şans payı içinde, kanıt değil."+s[j:]
 R("karne:(C=>","sanal_hesap:hozet(),ekrandaki_gecmis:(C=>")
 R("'Selam! Buradayım, seni dinliyorum.'","'Hoş geldiniz efendim, sizi dinliyoruz.'")
 R("'Yapay zekâ bağlı olmadığı için bunu anlayamıyorum, şu an yalnızca hazır cevaplarım var. Alttaki “Yapay zekâyı bağla” düğmesiyle ücretsiz bağlarsan normal sohbet ederiz.'","'Yapay zekâ bağlı olmadığı için buna cevap veremiyorum efendim. Aşağıdaki “Yapay zekâyı bağla” düğmesiyle bağlayabilirsiniz.'")
@@ -96,8 +107,8 @@ R("boot().then(sync,sync)","window.__h=()=>HS;window.__tab=tab;hesapAl();boot().
 R("$('copy').hidden=false;","")
 R("await gem('Yalnızca tamam yaz.',{});say2('Yapay zekâ bağlandı. Artık serbestçe konuşabilirsin.')","await gem('Yalnızca tamam yaz.',{});gdur=0;say2('Yapay zekâ bağlandı. Doğal sesler de bu anahtarla çalışır.')")
 s=s.replace('deviasyon','manipülasyon').replace('Deviasyon','Manipülasyon').replace('mum kapanınca yeşil yanar.','mum kapanınca Fırsatlar’a düşer.').replace('manipülasyon (turuncu)','manipülasyon')
-R("hesapAl();boot()","if(YB.coin&&MAJ.includes(YB.coin))S.coin=YB.coin;if(TFS.includes(YB.tf))setTf(YB.tf);if(VW.some(x=>x[0]===YB.view)&&YB.view!=='fr')tab(YB.view);yeniMi();durumAl();hesapAl();boot()")
-e=open('engine12.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
+R("hesapAl();boot()","if(YB.coin&&MAJ.includes(YB.coin))S.coin=YB.coin;if(TFS.includes(YB.tf))setTf(YB.tf);if(VW.some(x=>x[0]===YB.view)&&YB.view!=='fr')tab(YB.view);yeniMi();hesapAl();boot()")
+e=open('engine13.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
 o=open('yeni.html').read()+"{\n"+s.replace("/*ENGINE*/",e+h)+"}</script></body></html>\n"
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
