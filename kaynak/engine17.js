@@ -42,4 +42,8 @@ function engine(b,lastOpen=true,tf=30){const MINW={5:.006,15:.009,30:.012,60:.01
    const lost=done&&(c.side>0?cl<c.box.lo:cl>c.box.hi);
    c.back=lost?c.back+1:0;if(out||c.back>=3)iptal(i,out?'uc':'kutu');else if(hit){c.st='hedef';c.ti=i;c.te=b[i][0];st='range';c=null;r.i=i}else if(i-c.g>RUN/2){c.st='sure';c.ti=i;c.te=b[i][0];drop(i,'eskidi')}}}
  return{R,S,r,c,st}}
-if(typeof module!=='undefined')module.exports={kalite,engine,zone,touches,eqReact,openT};
+/* Range puanı, 0-100: kurala ne kadar uyduğu. Kazanma ihtimali değildir */
+function puan(b,s,m,H,L){if(!(m-s>10))return null;const r={RH:H,RL:L,s},W=H-L,A=touches(b,r,s,m-1,1).length,B=touches(b,r,s,m-1,-1).length,g=goz(b,s,m,H,L),k=(v,a,z)=>Math.max(0,Math.min(1,(v-a)/(z-a)));let d=0;for(let j=s;j<m;j++)d=Math.max(d,Math.abs(b[j][4]-b[j][1])/W);
+ const P=[['Kenar temasları',.6*k(Math.min(A,B),0,3)+.4*k(A+B,2,8),25],['EQ çalışması',k(g.eq,0,24),30],['İki kenar arasında gidip gelme',k(g.k,1,7),20],['Denge',1-k(g.kay,.02,.35),15],['Sıçramasız hareket',1-k(d,.25,.65),10]];
+ return{t:Math.round(P.reduce((q,x)=>q+x[1]*x[2],0)),P:P.map(x=>[x[0],Math.round(100*x[1])])}}
+if(typeof module!=='undefined')module.exports={puan,goz,kalite,engine,zone,touches,eqReact,openT};

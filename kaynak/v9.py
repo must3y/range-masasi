@@ -22,9 +22,9 @@ R("all=()=>S.coins.flatMap(per)","all=()=>S.coins.flatMap(per).filter(x=>x.tf>=1
 cut("function closed(){","const tms=","function closed(){return S.coins.flatMap(k=>TFS.filter(t=>t>=15).map(t=>S.A[t]?.[k])).filter(Boolean).flatMap(a=>a.e.S.filter(s=>s.ok&&s.g!=null&&(s.st==='hedef'||s.st==='iptal')).map(s=>({...s,k:a.k,tf:a.tf}))).sort((x,y)=>y.te-x.te)}\n")
 # render
 R("'dot '+(x&&x.st!=='zayif'?x.st:'yok')","'dot '+(x&&x.st!=='zayif'?x.st:'yok')+(x?.c?.side<0?' sh':'')")
-R("if(!a)return;draw(a);","if(!a){fir();if(view==='hs')hes();return}if(view==='gr')draw(a);")
+R("if(!a)return;draw(a);","if(!a){puC(null);fir();if(view==='hs')hes();return}if(view==='gr')draw(a);")
 R("S.coin+' '+TF[S.tf]+': '+","S.coin+' '+TFN[S.tf]+', '+")
-cut(" const A=all();html('chips'","const need=",""" html('steps',adim(a));fir();if(view==='hs')hes();
+cut(" const A=all();html('chips'","const need=",""" html('steps',adim(a));puC(a);fir();if(view==='hs')hes();
  html('list',S.coins.map(k=>[k,per(k).filter(x=>x.tf>=15).sort((x,y)=>rank(x)-rank(y))[0]]).filter(x=>x[1]).sort((x,y)=>rank(x[1])-rank(y[1])||S.coins.indexOf(x[0])-S.coins.indexOf(y[0])).map(([k,x])=>{const l=lit(x),z=x.st==='kazanim';return`<button data-c="${esc(k)}" data-tf="${l||x.st==='range'?x.tf:''}" aria-pressed="${k===S.coin}"><i class="dot ${l||x.st==='range'?x.st:'yok'} ${x.c&&x.c.side<0?'sh':''}"></i><b>${esc(k)}</b><span class="${z?(x.c.side>0?'g':'r'):l?'':'m'}">${z?`${x.c.side>0?'Long':'Short'}, ${TF[x.tf]}`:l?`Bekliyor, ${TF[x.tf]}`:x.st==='range'?`Range, ${TF[x.tf]}`:'Boş'}</span></button>`}).join(''));
  if(html('team',TEAM.map((t,i)=>`<div class="ki ${sus.has(i)?'sus':''}" id="t${i}"><button class="sk" data-s="${i}" aria-label="${t[0]} sesi ${sus.has(i)?'kapalı':'açık'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>${sus.has(i)?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/>'}</svg>${sus.has(i)?'Sessiz':'Sesli'}</button><button class="yz" data-i="${i}" title="${t[2]}" aria-label="${t[0]} konuşsun">${yuz(i)}</button><span class="ad"><b>${t[0]}</b><span>${t[1]}</span></span></div>`).join(''))&&who>=0)$('t'+who)?.classList.add('on')}
 """+ek)
@@ -54,10 +54,12 @@ R("function change(k,o,a){if(a.tf<15)return;","function change(k,o,a){if(a.tf<15
 R("const w=(a.H-a.L)/2;L.push([a.H+w,'Sınır',K.l,3],[a.L-w,'Sınır',K.l,3])}","const w=(a.H-a.L)/2,d=a.st==='dev'||a.st==='ic'?a.c.side:0;LIM=d?(d>0?a.L-w:a.H+w):null;if(a.st!=='kazanim'){if(d<=0)L.push([a.H+w,'Manipülasyon sınırı',K.dn,2]);if(d>=0)L.push([a.L-w,'Manipülasyon sınırı',K.dn,2])}}else LIM=null;")
 R("let BX=null,","let LIM=null,BX=null,")
 R("cs=ch.addCandlestickSeries();","cs=ch.addCandlestickSeries({autoscaleInfoProvider:o=>{const x=o();if(x&&x.priceRange&&LIM!=null){x.priceRange.minValue=Math.min(x.priceRange.minValue,LIM);x.priceRange.maxValue=Math.max(x.priceRange.maxValue,LIM)}return x}});")
-R("['Genişlik',P((a.H-a.L)/a.L)],","['Genişlik',P((a.H-a.L)/a.L)],['Kalite',(a.c?a.c.tz:a.r?.tz)?'Temiz range':'Kaba range'],")
+R("['Genişlik',P((a.H-a.L)/a.L)],","['Genişlik',P((a.H-a.L)/a.L)],")
 R("join(k,tf,await cd(k,tf,300));const x=await cd(k,tf,300,S.B[tf][k][0][0]);if(x.length)join(k,tf,x);calc(k,tf)","const e=S.B[tf]?.[k],ek=e?.length>=400?Math.ceil((Date.now()-e.at(-1)[0])/(tf*6e4))+2:999;if(ek<300)join(k,tf,await cd(k,tf,ek));else{join(k,tf,await cd(k,tf,300));const x=await cd(k,tf,300,S.B[tf][k][0][0]);if(x.length)join(k,tf,x)}calc(k,tf)")
 R("$('live').textContent=`Taranıyor, ${n}/${S.coins.length*TFS.length}`;","$('live').textContent=S.yt?'Canlı, son mumlar ekleniyor':`Taranıyor, ${n}/${S.coins.length*TFS.length}`;")
 R("&&!c.ok)st='zayif';","&&!c.ok)st='zayif';if(st==='dev'&&!c.out)st='range';")
+R("return (S.A[tf]||(S.A[tf]={}))[k]={k,tf,","const cs=c&&st!=='range'?c.rs:r?.s,cm=c&&st!=='range'?c.i:b.length,cH=c&&st!=='range'?c.RH:r?.RH,cL=c&&st!=='range'?c.RL:r?.RL,pu=cs!=null?puan(b,cs,cm,cH,cL):null;return (S.A[tf]||(S.A[tf]={}))[k]={pu,k,tf,")
+R("...(a.c?.box&&lit(a)?","...(a.pu?{range_puani_yuzde:a.pu.t}:{}),...(a.c?.box&&lit(a)?")
 R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(lit(x)&&!x.c.tz?25:0)")
 R("const l=lit(x),z=x.st==='kazanim'","const l=lit(x)&&x.c.tz,z=l&&x.st==='kazanim'")
 R("by=s=>all().filter(a=>a.st===s)","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))")
@@ -144,7 +146,7 @@ R("(a.st==='kazanim'&&a.c.rt!=null?'Re-test geldi':LBL[a.st])","(a.st==='kazanim
 R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(x.c?.kac?25:0)")
 R("const l=lit(x)&&x.c.tz,","const l=lit(x)&&x.c.tz&&!x.c.kac,")
 R("by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz&&!a.c.kac))")
-e=open('engine16.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
+e=open('engine17.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
 o=open('yeni.html').read()+"{\n"+s.replace("/*ENGINE*/",e+h)+"}</script></body></html>\n"
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
