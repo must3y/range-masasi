@@ -1,0 +1,11 @@
+name: Yokla
+on: {push: {branches: [yokla]}}
+permissions: {contents: read}
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          for u in "/api/v5/public/open-interest?instType=SWAP" "/api/v5/rubik/stat/contracts/open-interest-history?instId=XLM-USDT-SWAP&period=1H&limit=5" "/api/v5/rubik/stat/taker-volume-contract?instId=XLM-USDT-SWAP&period=1H&limit=5&unit=2" "/api/v5/market/candles?instId=XLM-USDT-SWAP&bar=15m&limit=2" "/api/v5/market/tickers?instType=SWAP"; do echo "== $u"; curl -s -D h -H "Origin: https://must3y.github.io" "https://www.okx.com$u" | head -c 420; echo; grep -i "access-control-allow-origin\|^HTTP" h; done
+          curl -s "https://www.okx.com/api/v5/market/tickers?instType=SWAP" | jq '[.data[]|select(.instId|endswith("-USDT-SWAP"))|{k:.instId,v:((.volCcy24h|tonumber)*(.last|tonumber))}]|length as $n|[$n,(map(select(.v>1e6))|length),(map(select(.v>5e6))|length),(map(select(.v>2e7))|length)]' -c
