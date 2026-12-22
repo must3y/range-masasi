@@ -178,5 +178,6 @@ O("x.globalAlpha=1})}})}]}};","x.globalAlpha=1;const sg=x.canvas.width/h;for(con
 O("cnt=0,boxes=[],","cnt=0,boxes=[],cizgi=[],")
 O("const nk=S.coin+S.tf+JSON.stringify(L);","{const rb=T(a.r?.s??a.c?.rs??0),sb=a.c&&a.st==='kazanim'?T(a.c.i):rb;cizgi=L.map(x=>({p:x[0],c:x[2],s:x[3],a:x[1]==='Hedef'||x[1]==='İptal'?sb:rb}));req()}const nk=S.coin+S.tf+JSON.stringify(L);")
 O("lineStyle:x[3],lineWidth:1,axisLabelVisible:true","lineStyle:x[3],lineWidth:1,lineVisible:false,axisLabelVisible:true")
+o=o.replace('Dışarıda mum kapanışı var, daha sağlıklı.','Mum dışarıda kapandı, manipülasyon geçerli.').replace('Henüz dışarıda mum kapanışı yok, yalnızca iğne.','Mum henüz dışarıda kapanmadı, yalnız iğne sayılmaz.').replace('Long ve short fırsatları giriş','Long ve short kurulumları giriş')
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
