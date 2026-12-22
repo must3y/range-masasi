@@ -39,9 +39,9 @@ R("Canlı veriyi Toplantı sekmesine yapıştır.","Canlı veriyi Toplantı sekm
 R("let api=0,gate=Promise.resolve();","let api=0,slot=0;")
 R("function get(p){const g=gate;gate=g.then(()=>zz(62));return g.then(async()=>{","function get(p){const nw=Date.now();slot=Math.max(nw,slot+62);return zz(slot-nw).then(async()=>{")
 R("async function boot(){mk();try{if(inClaude)throw 0;$('live').textContent='OKX’e bağlanıyor';","""const MURL='https://raw.githubusercontent.com/must3y/range-masasi/veri/mum.json';
-async function yedek(){if(inClaude||S.mode)return;try{const r=await fetch(MURL+'?t='+Math.floor(Date.now()/12e4));if(!r.ok)throw 0;const m=await r.json();if(S.mode)return;S.mode='bulut';S.t=S.yt=m.t;S.coins=MAJ.filter(k=>m.B[30]?.[k]);for(const t in m.B){S.B[t]=m.B[t];S.coins.forEach(k=>{try{if(S.B[t][k])calc(k,+t)}catch(e){}})}render();yaz()}catch(e){}}
-const yaz=()=>{if(S.mode==='bulut')$('live').textContent=`OKX’e ulaşılamıyor, ${tm(S.yt)} verisi`};
-async function boot(){mk();if(!inClaude)setTimeout(yedek,6000);for(;;){try{await tara();S.err=false;return}catch(e){if(inClaude){await snap();return}S.err=true;await yedek();if(S.mode!=='bulut')$('live').textContent='OKX’e ulaşılamıyor';render()}await zz(2e4)}}
+async function yedek(){if(inClaude||S.mode)return;try{const r=await fetch(MURL+'?t='+Math.floor(Date.now()/3e5));if(!r.ok)throw 0;const m=await r.json();if(S.mode)return;S.mode='bulut';S.t=S.yt=m.t;S.coins=MAJ.filter(k=>m.B[30]?.[k]);for(const t in m.B){S.B[t]=m.B[t];S.coins.forEach(k=>{try{if(S.B[t][k])calc(k,+t)}catch(e){}})}render();yaz()}catch(e){}}
+const yaz=()=>{if(S.mode==='bulut')$('live').textContent=S.err?`OKX’e ulaşılamıyor, ${tm(S.yt)} verisi`:`Hazır tarama, ${tm(S.yt,{hour:'2-digit',minute:'2-digit'})}`};
+async function boot(){mk();if(!inClaude){await Promise.race([yedek(),zz(5000)]);hAl()}for(;;){try{await tara();S.err=false;return}catch(e){if(inClaude){await snap();return}S.err=true;await yedek();if(S.mode!=='bulut')$('live').textContent='OKX’e ulaşılamıyor';render()}await zz(2e4)}}
 async function tara(){if(inClaude)throw 0;if(!S.mode)$('live').textContent='OKX’e bağlanıyor';""")
 R("hesapYerel();timer()}catch(e){if(inClaude){await snap()}else $('live').textContent='OKX verisine ulaşılamadı. İnternetini kontrol edip sayfayı yenile.'}}","hesapYerel();timer()}")
 R("S.t=Date.now();$('live').textContent=`Taranıyor, ${n}/","S.t=Date.now();S.n=n;$('live').textContent=`Taranıyor, ${n}/")
@@ -55,6 +55,9 @@ R("const w=(a.H-a.L)/2;L.push([a.H+w,'Sınır',K.l,3],[a.L-w,'Sınır',K.l,3])}"
 R("let BX=null,","let LIM=null,BX=null,")
 R("cs=ch.addCandlestickSeries();","cs=ch.addCandlestickSeries({autoscaleInfoProvider:o=>{const x=o();if(x&&x.priceRange&&LIM!=null){x.priceRange.minValue=Math.min(x.priceRange.minValue,LIM);x.priceRange.maxValue=Math.max(x.priceRange.maxValue,LIM)}return x}});")
 R("['Genişlik',P((a.H-a.L)/a.L)],","['Genişlik',P((a.H-a.L)/a.L)],['Kalite',(a.c?a.c.tz:a.r?.tz)?'Temiz range':'Kaba range'],")
+R("join(k,tf,await cd(k,tf,300));const x=await cd(k,tf,300,S.B[tf][k][0][0]);if(x.length)join(k,tf,x);calc(k,tf)","const e=S.B[tf]?.[k],ek=e?.length>=400?Math.ceil((Date.now()-e.at(-1)[0])/(tf*6e4))+2:999;if(ek<300)join(k,tf,await cd(k,tf,ek));else{join(k,tf,await cd(k,tf,300));const x=await cd(k,tf,300,S.B[tf][k][0][0]);if(x.length)join(k,tf,x)}calc(k,tf)")
+R("$('live').textContent=`Taranıyor, ${n}/${S.coins.length*TFS.length}`;","$('live').textContent=S.yt?'Canlı, son mumlar ekleniyor':`Taranıyor, ${n}/${S.coins.length*TFS.length}`;")
+R("&&!c.ok)st='zayif';","&&!c.ok)st='zayif';if(st==='dev'&&!c.out)st='range';")
 R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(lit(x)&&!x.c.tz?25:0)")
 R("const l=lit(x),z=x.st==='kazanim'","const l=lit(x)&&x.c.tz,z=l&&x.st==='kazanim'")
 R("by=s=>all().filter(a=>a.st===s)","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))")
@@ -65,9 +68,9 @@ R("function sync(){","function sync(){if(ch)place();")
 cut("const TEAM=","const per=","""const TEAM=[['Ada','Ekip lideri','Toplantıyı yönetir, sanal hesabı ve kararı özetler.','rounded',1,'Sulafat','sıcak, kendinden emin ve profesyonel bir kadın yönetici'],['Deniz','Range uzmanı','Range tepesini, dibini, temasları ve alınmamış likiditeyi belirler.','airy',1.06,'Charon','sakin ve net konuşan bir erkek analist'],['Mert','Manipülasyon ve demand','Kenar dışına sarkmayı, demand kazanımını ve re-testi izler.','buttery',1.1,'Puck','canlı ama ölçülü konuşan genç bir erkek analist'],['Selin','Risk','Hedef, stop ve RR hesaplar, kötü kurulumu reddeder.','glassy',.95,'Kore','kararlı ve ciddi bir kadın risk yöneticisi'],['Kerem','Denetçi','Sonuçları ölçer, ekibin iddialarına itiraz eder.','buttery',.9,'Algieba','olgun, tok sesli ve ağırbaşlı bir erkek denetçi']];
 """)
 R("Çizdiğin ${d.y}","Çizdiğiniz ${d.y}");R("Yeşile körü körüne güvenmeyin.","Yeşil ışık tek başına yeterli değil.")
-R("'Ekranda sonuçlanan kazanım yok. Uzun testte demandı tamamlananların yaklaşık %35-40’ı hedefe varmıştı.'","'Ekranda sonuçlanan kazanım yok. Geçmiş testte range kuralı beş yılın dördünü hafif artıda kapattı, kesin kanıt değil.'")
+R("'Ekranda sonuçlanan kazanım yok. Uzun testte demandı tamamlananların yaklaşık %35-40’ı hedefe varmıştı.'","'Ekranda sonuçlanan kazanım yok. Geçmiş testte bu kural beş yılın ikisini hafif artıda, üçünü hafif ekside kapattı; kazandırdığı kanıtlanmadı.'")
 cut("uzun_test:'","'})","uzun_test:'Aynı sanal hesap geçmiş veride, 10 coin, komisyon dahil, her yıl 10.000 ile başladı: bütün dakikalıklar 2025 sonu 8.397, 2026 sonu 6.142. 15dk 8.616 ve 5.648. 30dk 8.923 ve 8.536. 1sa 10.509 ve 10.425, tek artıda kalan ama şans payı içinde. 4sa 8.780 ve 9.240. Yani kural henüz kazandırdığını kanıtlamadı.'")if False else None
-i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: 10.725, 10.740, 10.076, 9.120, 10.145. Kârda biten işlem oranı yüzde 31-38. En büyük düşüş yüzde 27. Şans payı içinde, kanıt değil."+s[j:]
+i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: 9.482, 9.723, 10.724, 10.051, 9.942. Kârda biten işlem oranı yüzde 17-39. En büyük düşüş yüzde 17. Şans payı içinde, kanıt değil."+s[j:]
 R("karne:(C=>","sanal_hesap:hozet(),ekrandaki_gecmis:(C=>")
 R("'Selam! Buradayım, seni dinliyorum.'","'Hoş geldiniz efendim, sizi dinliyoruz.'")
 R("'Yapay zekâ bağlı olmadığı için bunu anlayamıyorum, şu an yalnızca hazır cevaplarım var. Alttaki “Yapay zekâyı bağla” düğmesiyle ücretsiz bağlarsan normal sohbet ederiz.'","'Yapay zekâ bağlı olmadığı için buna cevap veremiyorum efendim. Aşağıdaki “Yapay zekâyı bağla” düğmesiyle bağlayabilirsiniz.'")
@@ -113,7 +116,7 @@ R("a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki","a.st==='kazanim'&&a.c.kac?`$
 R("if(a.st==='kazanim')L.push([a.c.tp","if(a.st==='kazanim'&&!a.c.kac)L.push([a.c.tp")
 R("(a.c&&lit(a)?(p=>","(a.c&&lit(a)&&!a.c.kac?(p=>")
 R("S.coins=t.filter(x=>ok.has(x.instId))","OKL=ok;S.coins=t.filter(x=>ok.has(x.instId))")
-R("hesapYerel();timer()}","hesapYerel();timer();hTara();setInterval(hTara,3e5)}")
+R("hesapYerel();timer()}","hesapYerel();timer();hAl();setInterval(hAl,3e5)}")
 R("data-tf=\"${x.tf}\"><i class=\"dot ${x.st}\"></i><span>${esc(x.t)}","data-tf=\"${x.tf}\"${x.h?' data-h=\"1\"':''}><i class=\"dot ${x.st}\"></i><span>${esc(x.t)}")
 R("$('al').onclick=e=>{const b=e.target.closest('[data-c]');if(b)go(","$('al').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&b.dataset.h)return hDet(b.dataset.c);if(b)go(")
 R("sanal_hesap:hozet(),","sanal_hesap:hozet(),hacim_girisi:Object.values(HV).filter(o=>o.n>=3).sort((a,b)=>b.n-a.n).slice(0,8).map(o=>({c:o.k,ust_uste_saat:o.n,normalin_kati:+o.kat.toFixed(1),fiyat_degisimi_yuzde:+(o.d*100).toFixed(1),suruyor:o.sur})),hacim_testi:'3 saat üst üste yüksek hacimden sonra 24 saatte +%10 görme ihtimali %30, -%10 görme %22, rastgele anda %10 ve %7. Büyük hareketi haber verir, yönü vermez.',")
@@ -141,7 +144,7 @@ R("(a.st==='kazanim'&&a.c.rt!=null?'Re-test geldi':LBL[a.st])","(a.st==='kazanim
 R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(x.c?.kac?25:0)")
 R("const l=lit(x)&&x.c.tz,","const l=lit(x)&&x.c.tz&&!x.c.kac,")
 R("by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz&&!a.c.kac))")
-e=open('engine14.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
+e=open('engine16.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
 o=open('yeni.html').read()+"{\n"+s.replace("/*ENGINE*/",e+h)+"}</script></body></html>\n"
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
