@@ -112,6 +112,11 @@ R(":a.st==='kazanim'?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'}, ${
 R("a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki","a.st==='kazanim'&&a.c.kac?`${k} demand tamamlandı ama re-test vermeden EQ’ya gitti, işlem iptal.`:a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki")
 R("if(a.st==='kazanim')L.push([a.c.tp","if(a.st==='kazanim'&&!a.c.kac)L.push([a.c.tp")
 R("(a.c&&lit(a)?(p=>","(a.c&&lit(a)&&!a.c.kac?(p=>")
+R("S.coins=t.filter(x=>ok.has(x.instId))","OKL=ok;S.coins=t.filter(x=>ok.has(x.instId))")
+R("hesapYerel();timer()}","hesapYerel();timer();hTara();setInterval(hTara,3e5)}")
+R("data-tf=\"${x.tf}\"><i class=\"dot ${x.st}\"></i><span>${esc(x.t)}","data-tf=\"${x.tf}\"${x.h?' data-h=\"1\"':''}><i class=\"dot ${x.st}\"></i><span>${esc(x.t)}")
+R("$('al').onclick=e=>{const b=e.target.closest('[data-c]');if(b)go(","$('al').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&b.dataset.h)return hDet(b.dataset.c);if(b)go(")
+R("sanal_hesap:hozet(),","sanal_hesap:hozet(),hacim_girisi:Object.values(HV).filter(o=>o.n>=3).sort((a,b)=>b.n-a.n).slice(0,8).map(o=>({c:o.k,ust_uste_saat:o.n,normalin_kati:+o.kat.toFixed(1),fiyat_degisimi_yuzde:+(o.d*100).toFixed(1),suruyor:o.sur})),hacim_testi:'3 saat üst üste yüksek hacimden sonra 24 saatte +%10 görme ihtimali %30, -%10 görme %22, rastgele anda %10 ve %7. Büyük hareketi haber verir, yönü vermez.',")
 # sesler: herkesin sesi sabit, motor kendiliginden degismez
 i=s.index("async function gses(text,i){");s=s[:i]+"""/* herkesin sesi sabittir: tür (doğal ya da cihaz) kendiliğinden değişmez, cihaz sesi kişi başına bir kez seçilip saklanır */
 let sus=new Set(),skip={},smd='';try{sus=new Set(JSON.parse(localStorage.getItem('range-masasi-sus'))||[]);skip=JSON.parse(localStorage.getItem('range-masasi-sesler'))||{};smd=localStorage.getItem('range-masasi-ses-turu')||''}catch(e){}
