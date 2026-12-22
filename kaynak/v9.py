@@ -26,7 +26,7 @@ R("if(!a)return;draw(a);","if(!a){fir();if(view==='hs')hes();return}if(view==='g
 R("S.coin+' '+TF[S.tf]+': '+","S.coin+' '+TFN[S.tf]+', '+")
 cut(" const A=all();html('chips'","const need=",""" html('steps',adim(a));fir();if(view==='hs')hes();
  html('list',S.coins.map(k=>[k,per(k).filter(x=>x.tf>=15).sort((x,y)=>rank(x)-rank(y))[0]]).filter(x=>x[1]).sort((x,y)=>rank(x[1])-rank(y[1])||S.coins.indexOf(x[0])-S.coins.indexOf(y[0])).map(([k,x])=>{const l=lit(x),z=x.st==='kazanim';return`<button data-c="${esc(k)}" data-tf="${l||x.st==='range'?x.tf:''}" aria-pressed="${k===S.coin}"><i class="dot ${l||x.st==='range'?x.st:'yok'} ${x.c&&x.c.side<0?'sh':''}"></i><b>${esc(k)}</b><span class="${z?(x.c.side>0?'g':'r'):l?'':'m'}">${z?`${x.c.side>0?'Long':'Short'}, ${TF[x.tf]}`:l?`Bekliyor, ${TF[x.tf]}`:x.st==='range'?`Range, ${TF[x.tf]}`:'Boş'}</span></button>`}).join(''));
- if(html('team',TEAM.map((t,i)=>`<button id="t${i}" data-i="${i}" title="${t[2]}">${yuz(i)}<span class="ad"><b>${t[0]}</b><span>${t[1]}</span></span></button>`).join(''))&&who>=0)$('t'+who)?.classList.add('on')}
+ if(html('team',TEAM.map((t,i)=>`<div class="ki ${sus.has(i)?'sus':''}" id="t${i}"><button class="sk" data-s="${i}" aria-label="${t[0]} sesi ${sus.has(i)?'kapalı':'açık'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>${sus.has(i)?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/>'}</svg>${sus.has(i)?'Sessiz':'Sesli'}</button><button class="yz" data-i="${i}" title="${t[2]}" aria-label="${t[0]} konuşsun">${yuz(i)}</button><span class="ad"><b>${t[0]}</b><span>${t[1]}</span></span></div>`).join(''))&&who>=0)$('t'+who)?.classList.add('on')}
 """+ek)
 R("[['Tepe, RH',px(a.H)],['Orta, EQ',px((a.H+a.L)/2)],['Dip, RL',px(a.L)],['Genişlik',P((a.H-a.L)/a.L)],","(a.c&&lit(a)?(p=>[['Giriş',px(p.en)],['Stop',px(p.sl)],['Hedef',px(p.tp)],['RR',f(p.rr,1)]])(plan(a)).map(x=>[...x,1]):[]).concat([['Range high',px(a.H)],['EQ',px((a.H+a.L)/2)],['Range low',px(a.L)],['Genişlik',P((a.H-a.L)/a.L)],")
 R("a.TL.length>1?'Aşağıda':'Yok']].map((x,i)=>`<div><span class=\"m\">${x[0]}</span><b>${x[1]}</b>${i===0||i===2?`<span class=\"m\">${tms(a,i?-1:1)}</span>`:i===1?`<span class=\"m\">${a.eq?'Çalışıyor, ':''}${a.eqn} tepki</span>`:''}</div>`)","a.TL.length>1?'Aşağıda':'Yok']]).map(x=>`<div><span class=\"m\">${x[0]}</span><b>${x[1]}</b>${x[0]==='Range high'||x[0]==='Range low'?`<span class=\"m\">${tms(a,x[0]==='Range low'?-1:1)}</span>`:x[0]==='EQ'?`<span class=\"m\">${a.eq?'Çalışıyor, ':''}${a.eqn} tepki</span>`:''}</div>`)")
@@ -65,9 +65,9 @@ R("function sync(){","function sync(){if(ch)place();")
 cut("const TEAM=","const per=","""const TEAM=[['Ada','Ekip lideri','Toplantıyı yönetir, sanal hesabı ve kararı özetler.','rounded',1,'Sulafat','sıcak, kendinden emin ve profesyonel bir kadın yönetici'],['Deniz','Range uzmanı','Range tepesini, dibini, temasları ve alınmamış likiditeyi belirler.','airy',1.06,'Charon','sakin ve net konuşan bir erkek analist'],['Mert','Manipülasyon ve demand','Kenar dışına sarkmayı, demand kazanımını ve re-testi izler.','buttery',1.1,'Puck','canlı ama ölçülü konuşan genç bir erkek analist'],['Selin','Risk','Hedef, stop ve RR hesaplar, kötü kurulumu reddeder.','glassy',.95,'Kore','kararlı ve ciddi bir kadın risk yöneticisi'],['Kerem','Denetçi','Sonuçları ölçer, ekibin iddialarına itiraz eder.','buttery',.9,'Algieba','olgun, tok sesli ve ağırbaşlı bir erkek denetçi']];
 """)
 R("Çizdiğin ${d.y}","Çizdiğiniz ${d.y}");R("Yeşile körü körüne güvenmeyin.","Yeşil ışık tek başına yeterli değil.")
-R("'Ekranda sonuçlanan kazanım yok. Uzun testte demandı tamamlananların yaklaşık %35-40’ı hedefe varmıştı.'","'Ekranda sonuçlanan kazanım yok. Geçmiş testte yalın kural son iki yılda zarar etti, seçici hâli daha iyiydi.'")
+R("'Ekranda sonuçlanan kazanım yok. Uzun testte demandı tamamlananların yaklaşık %35-40’ı hedefe varmıştı.'","'Ekranda sonuçlanan kazanım yok. Geçmiş testte range kuralı beş yılın dördünü hafif artıda kapattı, kesin kanıt değil.'")
 cut("uzun_test:'","'})","uzun_test:'Aynı sanal hesap geçmiş veride, 10 coin, komisyon dahil, her yıl 10.000 ile başladı: bütün dakikalıklar 2025 sonu 8.397, 2026 sonu 6.142. 15dk 8.616 ve 5.648. 30dk 8.923 ve 8.536. 1sa 10.509 ve 10.425, tek artıda kalan ama şans payı içinde. 4sa 8.780 ve 9.240. Yani kural henüz kazandırdığını kanıtlamadı.'")if False else None
-i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: temiz range 10.569, 10.657, 10.540, 7.631, 9.082. Seçici range 11.392, 9.683, 10.856, 9.904, 11.161. Trend 10.523, 12.370, 11.644, 10.476, 12.230. En büyük düşüş sırayla yüzde 36, 13, 29. Hepsi şans payı içinde, kanıt değil."+s[j:]
+i=s.index("uzun_test:'")+11;j=s.index("'",i);s=s[:i]+"Her yıl 10.000 ile başlayan geçmiş test, komisyon dahil, yıl sonu 2022-2026: patronun range kuralı 10.725, 10.740, 10.076, 9.120, 10.145. Seçici range 11.323, 9.671, 10.238, 10.511, 10.543. Fırsatlar 2 yani trend içinde geri çekilme 10.105, 10.651, 9.992, 12.422, 12.120. Trend 10.523, 12.370, 11.644, 10.476, 12.230. En büyük düşüş sırayla yüzde 27, 10, 27, 29. Hepsi şans payı içinde, kanıt değil."+s[j:]
 R("karne:(C=>","sanal_hesap:hozet(),ekrandaki_gecmis:(C=>")
 R("'Selam! Buradayım, seni dinliyorum.'","'Hoş geldiniz efendim, sizi dinliyoruz.'")
 R("'Yapay zekâ bağlı olmadığı için bunu anlayamıyorum, şu an yalnızca hazır cevaplarım var. Alttaki “Yapay zekâyı bağla” düğmesiyle ücretsiz bağlarsan normal sohbet ederiz.'","'Yapay zekâ bağlı olmadığı için buna cevap veremiyorum efendim. Aşağıdaki “Yapay zekâyı bağla” düğmesiyle bağlayabilirsiniz.'")
@@ -78,7 +78,7 @@ R("kazanım|kazanıl|sark","kazan|demand|dimen|re-?test|sark")
 R("/risk|stop|iptal|hedef|oran|ödül/.test(low)?3:","/bakiye|sanal|hesap|kasa|kâr|zarar/.test(low)?5:/risk|stop|iptal|hedef|oran|ödül/.test(low)?3:")
 R("ids:all?","hs:topic===5,ids:all?");R("name:[topic>=0?topic:k?2:0]","name:[topic===5?0:topic>=0?topic:k?2:0]")
 R("const kx=k;if(!k&&topic>=1&&topic<=3","const kx=k;if(topic===5)k=null;if(!k&&topic>=1&&topic<=3")
-R("report(i,p0.k,false,p0.tf);const t=TEAM[i]","(p0.hs&&HS?`Range hesabı ${f(hoz1('r'),0)}, seçici range ${HS.sec?f(hoz1('s'),0):'henüz başlamadı'}, trend hesabı ${HS.tr?f(hoz1('t'),0):'henüz başlamadı'} USDT.`:report(i,p0.k,false,p0.tf));const t=TEAM[i]")
+R("report(i,p0.k,false,p0.tf);const t=TEAM[i]","(p0.hs&&HS?`Range hesabı ${f(hoz1('r'),0)}, seçici range ${HS.sec?f(hoz1('s'),0):'henüz başlamadı'}, Fırsatlar 2 ${HS.dn?f(hoz1('d'),0):'henüz başlamadı'}, trend hesabı ${HS.tr?f(hoz1('t'),0):'henüz başlamadı'} USDT.`:report(i,p0.k,false,p0.tf));const t=TEAM[i]")
 R("${TEAM[b.dataset.i][0]}, ${S.coin} için ne diyorsun?","${TEAM[b.dataset.i][0]}, ${S.coin} ${TFN[S.tf]} için ne diyorsun?")
 R("Toplantı bitti.","Toplantı bitti.");R("tab('meetp');micOn()","tab('tp');micOn()")
 # ses: once Gemini, olmazsa cihaz
@@ -108,7 +108,33 @@ R("$('copy').hidden=false;","")
 R("await gem('Yalnızca tamam yaz.',{});say2('Yapay zekâ bağlandı. Artık serbestçe konuşabilirsin.')","await gem('Yalnızca tamam yaz.',{});gdur=0;say2('Yapay zekâ bağlandı. Doğal sesler de bu anahtarla çalışır.')")
 s=s.replace('deviasyon','manipülasyon').replace('Deviasyon','Manipülasyon').replace('mum kapanınca yeşil yanar.','mum kapanınca Fırsatlar’a düşer.').replace('manipülasyon (turuncu)','manipülasyon')
 R("hesapAl();boot()","if(YB.coin&&MAJ.includes(YB.coin))S.coin=YB.coin;if(TFS.includes(YB.tf))setTf(YB.tf);if(VW.some(x=>x[0]===YB.view)&&YB.view!=='fr')tab(YB.view);yeniMi();hesapAl();boot()")
-e=open('engine13.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
+R(":a.st==='kazanim'?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'}, ${a.c.rt",":a.st==='kazanim'&&a.c.kac?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'} ama fiyat re-test vermeden EQ’ya gitti. Kurala göre bu range’de işlem yok, yalnızca izlemek için duruyor.`:a.st==='kazanim'?`${a.c.side>0?'Demand kazanıldı':'Demand kaybedildi'}, ${a.c.rt")
+R("a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki","a.st==='kazanim'&&a.c.kac?`${k} demand tamamlandı ama re-test vermeden EQ’ya gitti, işlem iptal.`:a.st==='kazanim'?`${k} ${kenar(a.c)} kenardaki")
+R("if(a.st==='kazanim')L.push([a.c.tp","if(a.st==='kazanim'&&!a.c.kac)L.push([a.c.tp")
+R("(a.c&&lit(a)?(p=>","(a.c&&lit(a)&&!a.c.kac?(p=>")
+# sesler: herkesin sesi sabit, motor kendiliginden degismez
+i=s.index("async function gses(text,i){");s=s[:i]+"""/* herkesin sesi sabittir: tür (doğal ya da cihaz) kendiliğinden değişmez, cihaz sesi kişi başına bir kez seçilip saklanır */
+let sus=new Set(),skip={},smd='';try{sus=new Set(JSON.parse(localStorage.getItem('range-masasi-sus'))||[]);skip=JSON.parse(localStorage.getItem('range-masasi-sesler'))||{};smd=localStorage.getItem('range-masasi-ses-turu')||''}catch(e){}
+const yaz2=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},dogal=()=>gk&&!inClaude&&smd!=='cihaz',KAD=[0,3],PIT=[1.05,1,1.18,.92,.82];
+function vkUI(){$('vk').hidden=inClaude||!gk;$('vk').textContent='Ses türü: '+(dogal()?'doğal':'cihaz')}
+const sesler=()=>new Promise(r=>{const al=()=>syn.getVoices().filter(v=>v.lang.toLowerCase().startsWith('tr'));let n=0;const b=()=>{const v=al();v.length||n++>15?r(v):setTimeout(b,100)};b()});
+async function cihaz(text,i){if(!syn)return false;const V=(await sesler()).sort((a,b)=>good(b)-good(a)||a.name.localeCompare(b.name));let v=V.find(v=>v.voiceURI===skip[i]);if(!v&&V.length&&i>=0){const kd=V.filter(v=>/emel|filiz|yelda|female|kad[ıi]n/i.test(v.name)),er=V.filter(v=>/ahmet|tolga|cem|\\bmale|erkek/i.test(v.name)),L=(KAD.includes(i)?kd:er);v=L.length?L[KAD.includes(i)?KAD.indexOf(i)%L.length:[1,2,4].indexOf(i)%L.length]:V[0];skip[i]=v.voiceURI;yaz2('range-masasi-sesler',JSON.stringify(skip))}
+ return new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';if(v||V[0])u.voice=v||V[0];u.rate=1;u.pitch=PIT[i]??1;const g=setTimeout(()=>{syn.cancel();r(false)},4000+text.length*160);u.onend=()=>{clearTimeout(g);r(true)};u.onerror=()=>{clearTimeout(g);r(false)};syn.speak(u);window._u=u})}
+"""+s[i:]
+R("for(const m of['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']){","for(const m of['gemini-3.8-flash-tts']){")
+R("speech_metadata:{style:t[6]+', İstanbul Türkçesiyle doğal konuşuyor'}","speech_metadata:{style:'Sakin, net ve profesyonel; İstanbul Türkçesi. Ses tonu ve hız her cümlede aynı.'}")
+i=s.index(" if(gk&&!inClaude&&i>=0&&Date.now()>gdur){");j=s.index("\n/* toplantı:",i)
+s=s[:i]+""" if(i>=0&&dogal()){if(Date.now()>gdur)for(let k=0;k<2;k++){try{return await gses(text,i)}catch(e){if(e?.status===429||k){gdur=Date.now()+(e?.status===429?6e5:6e4);gnot=e?.status===429?'Doğal sesin ücretsiz sınırı doldu, 10 dakika yazıyla cevap veriyorum. İstersen ses türünü “cihaz” yap.':'Doğal ses şu an alınamadı, bu cevabı yazıyla verdim.'}}}else gnot='Doğal ses molada, yazıyla cevap veriyorum. İstersen ses türünü “cihaz” yap.';return true}
+ return cihaz(text,i)}"""+s[j:]
+R("if(voiceOn){phase('konus'","if(voiceOn&&!sus.has(i)){phase('konus'")
+R("$('vo').onclick=","$('vk').onclick=()=>{smd=dogal()?'cihaz':'dogal';yaz2('range-masasi-ses-turu',smd);gdur=0;gstop();syn?.cancel();vkUI()};$('vo').onclick=")
+R("function aiUI(){","function aiUI(){setTimeout(vkUI);")
+i=s.index("$('team').onclick=e=>{");s=s[:i]+"$('team').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;sus.has(i)?sus.delete(i):sus.add(i);yaz2('range-masasi-sus',JSON.stringify([...sus]));if(who===i&&sus.has(i)){try{tts?.stop()}catch(x){}syn?.cancel();gstop()}render()});"+s[i:]
+R("(a.st==='kazanim'&&a.c.rt!=null?'Re-test geldi':LBL[a.st])","(a.st==='kazanim'&&a.c.kac?'İptal, re-testsiz EQ':a.st==='kazanim'&&a.c.rt!=null?'Re-test geldi':LBL[a.st])")
+R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(x.c?.kac?25:0)")
+R("const l=lit(x)&&x.c.tz,","const l=lit(x)&&x.c.tz&&!x.c.kac,")
+R("by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz&&!a.c.kac))")
+e=open('engine14.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
 o=open('yeni.html').read()+"{\n"+s.replace("/*ENGINE*/",e+h)+"}</script></body></html>\n"
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))

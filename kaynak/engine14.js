@@ -34,7 +34,7 @@ function engine(b,lastOpen=true,tf=30){const MINW={5:.006,15:.009,30:.012,60:.01
   if(st==='ic'){if(c.side>0?l<c.stop:h>c.stop){iptal(i,'uc');continue}if(done&&i>c.g0&&(c.side>0?cl<r.RL:cl>r.RH)&&++c.back>=LINGER){iptal(i,'oyalandi');continue}
    if(done&&(c.side>0?cl>c.box.hi:cl<c.box.lo)){c.st='kazanim';c.g=i;c.tg=b[i][0];c.back=0;st='kazanim'}else if(i-c.g0>RUN/4)iptal(i,'kutu0');continue}
   if(st==='kazanim'){const out=c.side>0?l<c.stop:h>c.stop,hit=c.side>0?h>=c.tp:l<=c.tp;const a=c.side>0?(h-c.eg)/W:(c.eg-l)/W,rt=c.side>0?l<=c.eg+.03*W:h>=c.eg-.03*W;
-   if(c.rt==null&&c.far>=.12&&rt){c.rt=i;c.trt=b[i][0]}c.far=Math.max(c.far,a);c.eq=c.eq||a>=.5;
+   const E=(c.RH+c.RL)/2;if(c.rt==null&&!c.kac&&c.far>=.12&&rt){c.rt=i;c.trt=b[i][0]}else if(c.rt==null&&!c.kac&&i>c.g&&(c.side>0?h>=E:l<=E)){c.kac=1;c.ki=i;c.tk=b[i][0]}c.far=Math.max(c.far,a);c.eq=c.eq||a>=.5;
    const lost=done&&(c.side>0?cl<c.box.lo:cl>c.box.hi);
    c.back=lost?c.back+1:0;if(out||c.back>=3)iptal(i,out?'uc':'kutu');else if(hit){c.st='hedef';c.ti=i;c.te=b[i][0];st='range';c=null;r.i=i}else if(i-c.g>RUN/2){c.st='sure';c.ti=i;c.te=b[i][0];drop(i,'eskidi')}}}
  return{R,S,r,c,st}}
