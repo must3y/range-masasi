@@ -194,5 +194,7 @@ O("hesapAdim(HS,S.B,t,engine)","hesapAdim(HS,Object.fromEntries(Object.entries(S
 O("kurulumlar:all().filter(","kurulumlar:hep().filter(")
 O("if(s.H){HS=s.H;hsrc='bulut'}for(const t of TFS)if(S.B[t])S.coins.forEach(k=>calc(k,t));","if(s.H){HS=s.H;hsrc='bulut'}for(const t of TFS)if(S.B[t])S.coins.forEach(k=>calc(k,t));if(s.R)gKur(s.R);")
 O("const S={coin:'BTC',tf:30,coins:[],","const S={coin:'BTC',tf:30,coins:[],ek:[],")
+
+i1=o.index("html('list',S.coins.map(k=>[k,per(k)");i2=o.index("}).join(''));",i1)+len("}).join(''));");o=o[:i1]+"lisCiz();"+o[i2:]
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
