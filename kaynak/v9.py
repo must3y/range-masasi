@@ -180,13 +180,12 @@ O("const nk=S.coin+S.tf+JSON.stringify(L);","{const rb=T(a.r?.s??a.c?.rs??0),sb=
 O("lineStyle:x[3],lineWidth:1,axisLabelVisible:true","lineStyle:x[3],lineWidth:1,lineVisible:false,axisLabelVisible:true")
 o=o.replace('Dışarıda mum kapanışı var, daha sağlıklı.','Mum dışarıda kapandı, manipülasyon geçerli.').replace('Henüz dışarıda mum kapanışı yok, yalnızca iğne.','Mum henüz dışarıda kapanmadı, yalnız iğne sayılmaz.').replace('Long ve short fırsatları giriş','Long ve short kurulumları giriş')
 
-# ust seritte BTC ve ETH: anlik fiyat, son 24 saatlik degisim
+# ust seritte BTC ve ETH: anlik fiyat, 03:00'ten (00:00 UTC) beri degisim; yalnizca canli veriyle
 O("let sock,wait=1e3,","""const FY={};function fiyat(k,p,o){if((k==='BTC'||k==='ETH')&&p>0){FY[k]=[p,o>0?o:FY[k]?.[1]];fiyCiz()}}
-function fiyCiz(){if(!S.o24)for(const k of['BTC','ETH']){const b=S.B[30]?.[k];if(b?.length>48)FY[k]=[b.at(-1)[4],b.at(-49)[4]]}html('fiy',['BTC','ETH'].filter(k=>FY[k]).map(k=>{const[p,o]=FY[k],d=o?p/o-1:null;return`<span><b>${k}</b>${px(p)}${d===null?'':`<i class="${d<0?'r':'g'}">${d<0?'-':'+'}${P(Math.abs(d),2)}</i>`}</span>`}).join(''))}
+function fiyCiz(){html('fiy',['BTC','ETH'].filter(k=>FY[k]).map(k=>{const[p,o]=FY[k],d=o?p/o-1:null;return`<span><b>${k}</b>${px(p)}${d===null?'':`<i class="${d<0?'r':'g'}">${d<0?'-':'+'}${P(Math.abs(d),2)}</i>`}</span>`}).join(''))}
 let sock,wait=1e3,""")
-O("OKL=ok;S.coins=t.filter(","OKL=ok;S.o24=true;for(const x of t)if(ok.has(x.instId))fiyat(x.instId.split('-')[0],+x.last,+x.open24h);S.coins=t.filter(")
-O("if(!p)return;S.t=Date.now();","if(!p)return;S.t=Date.now();fiyat(k,p,+d.open24h);")
-O("render();yaz()}catch(e){}}","render();fiyCiz();yaz()}catch(e){}}")
-O("render();$('live').textContent=`OKX, ${tm(s.t)} verisi. Canlısı sitede`","render();fiyCiz();$('live').textContent=`OKX, ${tm(s.t)} verisi. Canlısı sitede`")
+O("OKL=ok;S.coins=t.filter(","OKL=ok;for(const x of t)if(ok.has(x.instId))fiyat(x.instId.split('-')[0],+x.last,+x.sodUtc0);S.coins=t.filter(")
+O("if(!p)return;S.t=Date.now();","if(!p)return;S.t=Date.now();fiyat(k,p,+d.sodUtc0);")
+O("render();$('live').textContent=`OKX, ${tm(s.t)} verisi. Canlısı sitede`","render();$('live').innerHTML=`<span style=\"color:var(--or)\">Eski veri, ${tm(s.t)}.</span> <a href=\"https://must3y.github.io/range-masasi/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--liq)\">Canlı siteyi aç</a>`")
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
