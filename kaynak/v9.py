@@ -196,5 +196,13 @@ O("if(s.H){HS=s.H;hsrc='bulut'}for(const t of TFS)if(S.B[t])S.coins.forEach(k=>c
 O("const S={coin:'BTC',tf:30,coins:[],","const S={coin:'BTC',tf:30,coins:[],ek:[],")
 
 i1=o.index("html('list',S.coins.map(k=>[k,per(k)");i2=o.index("}).join(''));",i1)+len("}).join(''));");o=o[:i1]+"lisCiz();"+o[i2:]
+
+O("function get(p){const nw=Date.now();slot=Math.max(nw,slot+62);return zz(slot-nw)","let hslot=0;function get(p,hiz){const nw=Date.now();let bk;if(hiz){hslot=Math.max(nw,hslot+40);bk=hslot-nw;slot=Math.max(nw,slot)+62}else{slot=Math.max(nw,slot+62);bk=slot-nw}return zz(bk)")
+O("const cd=(k,tf,n,after)=>get(`/api/v5/market/candles?instId=${k}-USDT-SWAP&bar=${BAR[tf]}&limit=${n}${after?'&after='+after:''}`)","const cd=(k,tf,n,after,hiz)=>get(`/api/v5/market/candles?instId=${k}-USDT-SWAP&bar=${BAR[tf]}&limit=${n}${after?'&after='+after:''}`,hiz)")
+O("b.disabled=!x;","b.disabled=!x&&(S.mode!=='live'||gyuk[S.coin]===2);")
+O("if(!a){puC(null);fir();","if(!a){if(view==='gr')bosGraf();puC(null);fir();")
+O("if(view==='gr')draw(a);$('px')","$('gd').classList.remove('yuk');if(view==='gr')draw(a);$('px')")
+O("if(b)open(S.coin,+b.dataset.v)};$('al')","if(b){open(S.coin,+b.dataset.v);ekYukle(S.coin)}};$('al')")
+O("if(sig!==key){const fit=!key.startsWith(now);","if(sig!==key){const fit=!key.startsWith(now);if(fit)ch.applyOptions({watermark:{visible:true,text:S.coin+' '+TFN[S.tf],color:'#ffffff38',fontSize:innerWidth<620?18:26,horzAlign:'left',vertAlign:'top'}});")
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
