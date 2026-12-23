@@ -1,5 +1,5 @@
 /* Range motoru: kenarlar iğneye değil mum gövdelerine oturur; deviasyon, kazanım, re-test izlenir. b: [zaman,açılış,yüksek,düşük,kapanış]; son mum açık olabilir */
-const LEN=[384,288,240,192,144,96,64,48],DEVMIN=.05,DEVMAX=.5,DEVBARS=48,RUN=240,REAL=.15,LINGER=3;
+/* aranan range uzunlukları, %10 arayla */const LEN=[430,390,354,322,293,266,242,220,200,182,165,150,137,124,113,103,94,85,77,70,64,58,53,48],DEVMIN=.05,DEVMAX=.5,DEVBARS=48,RUN=240,REAL=.15,LINGER=3;
 function touches(b,r,from,to,side){const W=r.RH-r.RL,T=[];let on=false,best=null;for(let j=from;j<=to;j++){const x=side>0?b[j][2]-r.RH:r.RL-b[j][3],back=side>0?r.RH-b[j][3]:b[j][2]-r.RL;if(x>=-.1*W){if(!on){on=true;best={j,x};T.push(best)}else if(x>best.x){best.j=j;best.x=x}}else if(back>=.35*W)on=false}return T.map(t=>t.j)}
 /* açık likidite: sonraki hiçbir mum temasın ucunu aşmamış olmalı; aşıldıysa o likidite alınmıştır */
 function openT(b,T,to,side){const o=[];let m=-Infinity,k=T.length-1;for(let j=to;j>=0&&k>=0;j--){const v=side>0?b[j][2]:-b[j][3];if(j===T[k]){if(v>=m)o.unshift(j);k--}if(v>m)m=v}return o}
@@ -10,11 +10,12 @@ function kalite(b,r,e,A,B,q){const W=r.RH-r.RL,n=e-r.s+1;A=A||touches(b,r,r.s,e,
 /* Senin etiketlerinden: fiyat EQ'yu sık kesmeli, iki kenar arasında gidip gelmeli, bir yarıdan ötekine kaymamalı */
 function goz(b,s,m,H,L){const W=H-L,N=m-s,E=(H+L)/2;let k=0,l='',eq=0,p=0,a=0,z=0;const y=N>>1;for(let j=s;j<m;j++){const[,,h,d,c]=b[j];let q=h>=H-.15*W?'H':'';if(d<=L+.15*W&&(!q||l==='H'))q='L';if(q&&q!==l){k++;l=q}const g=Math.sign(c-E);if(g&&p&&g!==p)eq++;if(g)p=g;j-s<y?a+=c:z+=c}return{k,eq,kay:Math.abs(z/(N-y)-a/y)/W}}
 const gozOk=g=>g.eq>=9&&g.kay<=.15&&g.k>=4;
-function findRange(b,i,from,MINW,MAXW){let top=null,sc=-1;
- for(const n of LEN){const s=i-n+1;if(s<from)continue;let H=-Infinity,L=Infinity,hi=0,li=0;
-  for(let j=s;j<=i;j++){const u=Math.max(b[j][1],b[j][4]),d=Math.min(b[j][1],b[j][4]);if(u>H){H=u;hi=j}if(d<L){L=d;li=j}}
-  const W=H-L,w=W/L;if(w<MINW||w>MAXW||hi>i-4||li>i-4)continue;const p=(b[i][4]-L)/W;if(p<.05||p>.95)continue;
-  const r={s,i,RH:H,RL:L},A=touches(b,r,s,i,1),B=touches(b,r,s,i,-1);if(A.length<2||B.length<2||Math.max(A[0],B[0])>s+n*.6)continue;
+function findRange(b,i,from,MINW,MAXW){let top=null,sc=-1,jj=i+1,H=-Infinity,L=Infinity,hi=0,li=0,tp=0;const ust=[0];
+ /* kısadan uzuna: tepe, dip ve toplam tek geçişte büyür */
+ for(let q0=LEN.length-1;q0>=0;q0--){const n=LEN[q0],s=i-n+1;if(s<from)break;
+  while(jj>s){jj--;const u=Math.max(b[jj][1],b[jj][4]),d=Math.min(b[jj][1],b[jj][4]);if(u>=H){H=u;hi=jj}if(d<=L){L=d;li=jj}tp+=b[jj][4];ust[i-jj+1]=tp}
+  const W=H-L,w=W/L;if(w>MAXW)break;if(w<MINW||hi>i-4||li>i-4)continue;const p=(b[i][4]-L)/W;if(p<.05||p>.95)continue;
+  {const h=n>>1,z=ust[h]/h,a=(tp-ust[h])/(n-h);if(Math.abs(a-z)>.2*W)continue}const r={s,i,RH:H,RL:L},A=touches(b,r,s,i,1),B=touches(b,r,s,i,-1);if(A.length<2||B.length<2||Math.max(A[0],B[0])>s+n*.6)continue;
   let k=0,q=0;for(const j of[...A.map(x=>[x,1]),...B.map(x=>[x,-1])].sort((x,y)=>x[0]-y[0]))if(j[1]!==q){q=j[1];k++}if(k<3)continue;
   const m=(s+i)>>1;let a=0,z=0;for(let j=s;j<=i;j++)j<=m?a+=b[j][4]:z+=b[j][4];if(Math.abs(a/(m-s+1)-z/(i-m))>.35*W)continue;const q2=eqReact(b,r,s,i),kl=kalite(b,r,i,A,B,q2);if(!kl.ok)continue;const gz=goz(b,s,i+1,H,L);if(!gozOk(gz))continue;r.tz=kl.temiz;r.sc=.06*Math.min(gz.eq,30)+.4*Math.min(gz.k,8)+Math.min(A.length,3)+Math.min(B.length,3)+.5*Math.min(q2.hold,2)+n/384+(kl.temiz?2:0);if(r.sc>sc){sc=r.sc;top=r}}
  return top}
@@ -29,7 +30,7 @@ function engine(b,lastOpen=true,tf=30){const MINW={5:.006,15:.009,30:.012,60:.01
  const drop=(i,why)=>{r.e=i;r.end=why;r=null;c=null;st='yok';free=0;hold=i+1},iptal=(i,why)=>{c.st='iptal';c.why=why;c.ti=i;c.te=b[i][0];drop(i,'iptal');hold=i+8};
  for(let i=40;i<n;i++){const[,,h,l,cl]=b[i],done=!(lastOpen&&i===n-1);
   if(!r){if(!done)break;if(i<hold)continue;const f=findRange(b,i,free,MINW,MAXW);if(f){r=f;R.push(r);st='range'}continue}
-  if(st==='range'&&done&&(i-r.i)%4===0&&i>r.i){const f=findRange(b,i,0,MINW,MAXW);if(f&&f.sc>r.sc&&f.RH-f.RL>=1.2*(r.RH-r.RL)){r.e=i;r.end='buyudu';r=f;R.push(r)}}
+  if(st==='range'&&done&&(i-r.i)%4===0&&i>r.i){const f=findRange(b,i,0,MINW,MAXW);if(f&&(f.sc>r.sc&&f.RH-f.RL>=1.2*(r.RH-r.RL)||f.s!==r.s&&puan(b,f.s,i+1,f.RH,f.RL).t>=puan(b,r.s,i+1,r.RH,r.RL).t+15)){r.e=i;r.end='buyudu';r=f;R.push(r)}}
   const W=r.RH-r.RL;
   if(st==='range'){const d=r.RL-l>DEVMIN*W?1:h-r.RH>DEVMIN*W?-1:0;if(d){c={side:d,i,t:b[i][0],ext:d>0?l:h,RH:r.RH,RL:r.RL,tz:!!r.tz,rs:r.s,st:'dev',out:0};const A=Math.max(r.s,(d>0?r.swH:r.swL)??0);c.liq=openT(b,touches(b,r,A,i-1,d),i-1,d);c.own=touches(b,r,r.s,i-1,-d);c.eqr=eqReact(b,r,r.s,i-1);c.gz=goz(b,r.s,i,r.RH,r.RL);c.box=zone(b,r,i,d);c.ok=c.liq.length>=2&&gozOk(c.gz)&&!c.box.oto;c.tz=true;S.push(c);st='dev'}else if(done&&i-r.i>RUN*2){drop(i,'eskidi');continue}else continue}
   if(st==='dev'){if(done&&(c.side>0?cl<r.RL:cl>r.RH))c.out++;c.ext=c.side>0?Math.min(c.ext,l):Math.max(c.ext,h);const depth=(c.side>0?r.RL-c.ext:c.ext-r.RH)/W,inside=c.side>0?cl>r.RL:cl<r.RH;

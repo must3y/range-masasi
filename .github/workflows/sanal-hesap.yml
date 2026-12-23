@@ -8,7 +8,7 @@ concurrency: {group: hesap, cancel-in-progress: false}
 jobs:
   calis:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Hesabı ilerlet
@@ -16,7 +16,7 @@ jobs:
           set -e
           mkdir veri && cd veri && git init -q -b veri
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git ls-remote --exit-code origin veri >/dev/null; then git fetch -q --depth 1 origin veri; git show FETCH_HEAD:hesap.json > hesap.json; for d in mum hacim; do git show FETCH_HEAD:$d.json > $d.json 2>/dev/null || rm -f $d.json; done; fi
+          if git ls-remote --exit-code origin veri >/dev/null; then git fetch -q --depth 1 origin veri; git show FETCH_HEAD:hesap.json > hesap.json; for d in mum hacim range; do git show FETCH_HEAD:$d.json > $d.json 2>/dev/null || rm -f $d.json; done; fi
           node ../bot/calis.js hesap.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
