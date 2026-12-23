@@ -148,7 +148,7 @@ R("(a.st==='kazanim'&&a.c.rt!=null?'Re-test geldi':LBL[a.st])","(a.st==='kazanim
 R("rank=x=>ORD[x.st]*10","rank=x=>ORD[x.st]*10+(x.c?.kac?25:0)")
 R("const l=lit(x)&&x.c.tz,","const l=lit(x)&&x.c.tz&&!x.c.kac,")
 R("by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz))","by=s=>all().filter(a=>a.st===s&&(!lit(a)||a.c.tz&&!a.c.kac))")
-e=open('engine17.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
+e=open('engine18.js').read().split("if(typeof module")[0]+open('genis.js').read().split("if(typeof module")[0];h=open('hesap.js').read().split("if(typeof module")[0]
 o=open('yeni.html').read()+"{\n"+s.replace("/*ENGINE*/",e+h)+"}</script></body></html>\n"
 
 def O(a,b):
@@ -187,5 +187,12 @@ let sock,wait=1e3,""")
 O("OKL=ok;S.coins=t.filter(","OKL=ok;for(const x of t)if(ok.has(x.instId))fiyat(x.instId.split('-')[0],+x.last,+x.sodUtc0);S.coins=t.filter(")
 O("if(!p)return;S.t=Date.now();","if(!p)return;S.t=Date.now();fiyat(k,p,+d.sodUtc0);")
 O("render();$('live').textContent=`OKX, ${tm(s.t)} verisi. Canlısı sitede`","render();$('live').innerHTML=`<span style=\"color:var(--or)\">Eski veri, ${tm(s.t)}.</span> <a href=\"https://must3y.github.io/range-masasi/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--liq)\">Canlı siteyi aç</a>`")
+
+O("args:S.coins.map(k=>({channel","args:[...S.coins,...S.ek].map(k=>({channel")
+O("await Promise.all(S.coins.map(async k=>{if(!S.B[tf]?.[k])return;","await Promise.all([...S.coins,...S.ek].map(async k=>{if(!S.B[tf]?.[k])return;")
+O("hesapAdim(HS,S.B,t,engine)","hesapAdim(HS,Object.fromEntries(Object.entries(S.B).map(([q,z])=>[q,Object.fromEntries(S.coins.filter(k=>z[k]).map(k=>[k,z[k]]))])),t,engine)")
+O("kurulumlar:all().filter(","kurulumlar:hep().filter(")
+O("if(s.H){HS=s.H;hsrc='bulut'}for(const t of TFS)if(S.B[t])S.coins.forEach(k=>calc(k,t));","if(s.H){HS=s.H;hsrc='bulut'}for(const t of TFS)if(S.B[t])S.coins.forEach(k=>calc(k,t));if(s.R)gKur(s.R);")
+O("const S={coin:'BTC',tf:30,coins:[],","const S={coin:'BTC',tf:30,coins:[],ek:[],")
 o=o.replace('/*SURUM*/',__import__('json').dumps(__import__('json').load(open('surum.json')),ensure_ascii=False));open('index.html','w').write(o);print(len(o))
 for w in['deviasyonda','meetp',"'krp'","'alp'","'chips'","'kt'"]:print(w,o.count(w))
