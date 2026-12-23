@@ -1,3 +1,4 @@
+// kontrol 2026-12-23T19:38
 // Sanal hesabı ilerletir. Gerçek emir göndermez, hiçbir anahtar kullanmaz.
 const fs=require('fs'),E0=require('./engine.js'),{engine}=E0,{iyiRange}=require('./genis.js'),{hOlc}=require('./hacim.js'),{hesapYeni,hesapAdim,HTF}=require('./hesap.js');
 const API=['https://www.okx.com','https://openapi.okx.com','https://us.okx.com'],BAR={15:'15m',30:'30m',60:'1H',240:'4H',1440:'1Dutc'};
